@@ -60,11 +60,11 @@ dialog>.subhead{position:sticky;top:0;z-index:5;padding:13px 32px;border-bottom:
 }
 @media(max-width:590px){
  :root{--edge:17px}.sky{width:49%;opacity:.82}.brand{font-size:23px}#stamp{font-size:13px}
- .entry{display:block;position:relative;padding:19px 0 17px}.entry .date{display:none}.date-inline{display:inline;color:#3b645a;font-variant-numeric:tabular-nums}.meta{font-size:14px;gap:7px}.entry .meta{column-gap:9px}.cat{font-size:13px;padding:2px 6px}
- .large .meta,.large .cat{font-size:15px}.large .event:not(.entry){display:block}.large .event:not(.entry) .date{flex-direction:row;align-items:center;gap:9px;margin-bottom:9px}
+ .meta{font-size:14px;gap:7px}.entry .meta{column-gap:9px}.cat{font-size:13px;padding:2px 6px}
+ .large .meta,.large .cat{font-size:15px}
  .event:not(.entry) .date b{font-size:26px}.event:not(.entry){grid-template-columns:66px minmax(0,1fr);gap:12px}.entry .actions{gap:5px 13px}.file{width:100%}.file span{flex:1}.actions small{font-size:14px}
 }
-@media(min-width:591px){.date-inline{display:none}}
+
 @media(max-width:389px){:root{--edge:13px;--title:17px}nav button{font-size:15px;gap:4px}nav svg{width:16px}#cats{gap:6px}#cats button{font-size:14px;gap:4px}#size svg{display:none}.meta{gap:5px;font-size:13px}.entry .meta{column-gap:6px}.brand{font-size:21px}.sky{width:42%}.actions small{font-size:13px}}
 @media(max-width:349px){nav svg{display:none}#cats button{font-size:13px}#cats small{font-size:12px}.reset svg{display:none}.cat{font-size:12px}.entry .actions{gap:4px 9px}#q::placeholder{font-size:14px}}
 @media print{body,main{background:white;margin:0;padding:0;width:100%;box-shadow:none}header,.brand,#stamp{color:var(--g);background:white}.top,.sky,#filters,.fold,footer{display:none}.event{break-inside:avoid}}
@@ -78,7 +78,7 @@ dialog>.subhead{position:sticky;top:0;z-index:5;padding:13px 32px;border-bottom:
 @media(max-width:590px){
  #content>.subhead.results+.event{margin-top:13px}
  .entry .headline{font-size:var(--title);line-height:1.57}
- .entry .date-inline{font-weight:600;color:#155745}
+ 
  #cats button{padding-block:7px}
  .filters{margin-top:10px}#filters{padding-top:12px}
  header{padding-top:20px;padding-bottom:16px}
@@ -86,7 +86,71 @@ dialog>.subhead{position:sticky;top:0;z-index:5;padding:13px 32px;border-bottom:
  .entry .actions{margin-top:4px}
  .entry .meta{column-gap:8px}
 }
-@media(max-width:365px){.entry .meta{column-gap:5px}.date-inline{white-space:nowrap}.sky{width:46%}}
+@media(max-width:365px){.entry .meta{column-gap:5px}.sky{width:46%}}
+
+#filterToggle,#compactMeta{display:none}
+@media(max-width:590px){
+ :root{--edge:clamp(13px,4.35vw,23px);--title:clamp(17px,4.4vw,19px)}
+ .large{--title:clamp(20px,5.25vw,23px)}
+ .brand{letter-spacing:1px;font-size:clamp(20px,5.75vw,26px)}
+ .top{padding-bottom:13px;border-bottom:none}
+ .searchline{gap:8px;margin-top:12px}
+ #size,#filterToggle{font-size:14px;background:white;color:#0b604b;height:42px;border:1px solid #cddfd7;border-radius:9px;padding:0 10px;white-space:nowrap;align-items:center;justify-content:center}
+ #size[aria-pressed=true],#filterToggle.active,#filterToggle[aria-expanded=true]{background:var(--mist);border-color:#8ebfac;color:#00523f}
+ #size svg{display:none}
+ #filterToggle{display:flex;gap:5px}
+ #filterToggle svg{height:16px;width:16px}
+ #search{padding:0 9px;gap:6px}
+ #q::placeholder{font-size:14px}
+ #filters{display:none;padding-top:1px}
+ #filters.open{display:block}
+ #compactMeta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 var(--edge);font-size:14px;color:var(--soft)}
+ #compactMeta>span{line-height:1.5;overflow-wrap:anywhere}
+ #compactMeta:not(:empty){margin:0 0 10px}
+ #compactMeta button{flex:none;min-height:32px}
+ #filters.open + #compactMeta{margin-top:11px}
+ #content>.subhead.results+.event,#content>.subhead.agenda+.event{margin-top:0;border-top:1px solid var(--line)}
+ #content>.subhead.agenda{padding:0 0 10px}
+ #content .event,#content .entry{position:relative;display:grid;grid-template-columns:clamp(65px,19vw,94px) minmax(0,1fr);column-gap:clamp(12px,3.4vw,18px);padding:22px 0 19px}
+ #content .event .date{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;justify-content:flex-start;
+  position:relative;border-right:1px solid #d7e6df;white-space:nowrap;margin:0;padding:0 0 5px;
+  font-size:clamp(13px,3.5vw,16px);color:#3a6559;line-height:1.56;font-variant-numeric:normal
+ }
+ #content .event .date b{font:400 clamp(25px,7.15vw,36px)/1.2 Georgia,"Times New Roman","Noto Serif",serif;font-variant-numeric:oldstyle-nums proportional-nums;letter-spacing:-.045em;color:#005942}
+ #content .event .date span{font-size:clamp(15px,4.2vw,19px);font-variant-numeric:tabular-nums;font-weight:500}
+ .entry .meta{font-size:13px;line-height:1.55;column-gap:8px;row-gap:4px;color:#48675e}
+ .cat{font-size:13px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+ .entry .headline,.event .headline{line-height:1.56;margin:8px 0 6px;letter-spacing:0;text-wrap:balance}
+ .event .actions,.entry .actions{gap:6px 13px;font-size:14px;margin-top:5px}
+ .actions button,.actions a{min-height:33px;gap:3px}
+ .actions svg{height:15px;width:15px}
+ .actions small{font-size:13px}
+ .event .file{padding:6px 8px;gap:6px!important;line-height:1.6}
+ .event .file svg:last-child{display:none}
+ .event .quote{line-height:1.77;font-size:16px}
+ .large .event .quote{font-size:19px}
+ .large .entry .meta,.large .entry .cat,.large .event .actions{font-size:15px}
+ .large .event .actions small{font-size:14px}
+ .large .entry .headline,.large .event .headline{line-height:1.52}
+ #content .event:last-child{border-bottom:0}
+}
+@media(max-width:380px){
+ #content .event,#content .entry{grid-template-columns:clamp(58px,18.2vw,70px) minmax(0,1fr);gap:11px}
+ .entry .meta{column-gap:5px}
+ .entry .actions{gap:4px 9px}
+ #size,#filterToggle{padding:0 8px}
+ #content .event .date b{font-size:clamp(22px,6.88vw,26px)}
+ #search{padding:0 7px}
+ #q::placeholder{font-size:13px}
+}
+@media(max-width:359px){
+ #filterToggle svg{display:none}
+ .event .actions,.entry .actions{gap:4px 9px}
+ .event .actions small{width:100%}
+ .entry .meta,.cat{font-size:12px}
+ #content .event,#content .entry{grid-template-columns:60px minmax(0,1fr);gap:10px}
+}
 
 </style><meta name="theme-color" content="#004838"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"></head>
 <body><main>
@@ -107,13 +171,13 @@ dialog>.subhead{position:sticky;top:0;z-index:5;padding:13px 32px;border-bottom:
   <path d="M-124 26q4 9 10 9h228q6 0 10-9M-109 41h218M-53 1q-6-1-7-8l8 4H52l8-4q-1 7-7 8zM-49 6h98M-88 47v88M88 47v88M-84 56v79M84 56v79"/><path d="M-50 6q-21.5 20 -48.0 28" opacity=".6"/><path d="M-46 6q-19.8 20 -44.2 28" opacity=".6"/><path d="M-42 6q-18.1 20 -40.3 28" opacity=".6"/><path d="M-38 6q-16.3 20 -36.5 28" opacity=".6"/><path d="M-34 6q-14.6 20 -32.6 28" opacity=".6"/><path d="M-30 6q-12.9 20 -28.8 28" opacity=".6"/><path d="M-26 6q-11.2 20 -25.0 28" opacity=".6"/><path d="M-22 6q-9.5 20 -21.1 28" opacity=".6"/><path d="M-18 6q-7.7 20 -17.3 28" opacity=".6"/><path d="M-14 6q-6.0 20 -13.4 28" opacity=".6"/><path d="M-10 6q-4.3 20 -9.6 28" opacity=".6"/><path d="M-6 6q-2.6 20 -5.8 28" opacity=".6"/><path d="M-2 6q-0.9 20 -1.9 28" opacity=".6"/><path d="M2 6q0.9 20 1.9 28" opacity=".6"/><path d="M6 6q2.6 20 5.8 28" opacity=".6"/><path d="M10 6q4.3 20 9.6 28" opacity=".6"/><path d="M14 6q6.0 20 13.4 28" opacity=".6"/><path d="M18 6q7.7 20 17.3 28" opacity=".6"/><path d="M22 6q9.5 20 21.1 28" opacity=".6"/><path d="M26 6q11.2 20 25.0 28" opacity=".6"/><path d="M30 6q12.9 20 28.8 28" opacity=".6"/><path d="M34 6q14.6 20 32.6 28" opacity=".6"/><path d="M38 6q16.3 20 36.5 28" opacity=".6"/><path d="M42 6q18.1 20 40.3 28" opacity=".6"/><path d="M46 6q19.8 20 44.2 28" opacity=".6"/><path d="M50 6q21.5 20 48.0 28" opacity=".6"/><path d="M-92 47v5"/><path d="M-85 47v5"/><path d="M-78 47v5"/><path d="M-71 47v5"/><path d="M-64 47v5"/><path d="M-57 47v5"/><path d="M-50 47v5"/><path d="M-43 47v5"/><path d="M-36 47v5"/><path d="M-29 47v5"/><path d="M-22 47v5"/><path d="M-15 47v5"/><path d="M-8 47v5"/><path d="M-1 47v5"/><path d="M6 47v5"/><path d="M13 47v5"/><path d="M20 47v5"/><path d="M27 47v5"/><path d="M34 47v5"/><path d="M41 47v5"/><path d="M48 47v5"/><path d="M55 47v5"/><path d="M62 47v5"/><path d="M69 47v5"/><path d="M76 47v5"/><path d="M83 47v5"/><path d="M90 47v5"/><path d="M-74 68v25h18V68M-65 68v25m-9-16h18M-74 104v36h18v-36" opacity=".77"/><path d="M-49 68v25h18V68M-40 68v25m-9-16h18M-49 104v36h18v-36" opacity=".77"/><path d="M-24 68v25h18V68M-15 68v25m-9-16h18M-24 104v36h18v-36" opacity=".77"/><path d="M1 68v25h18V68M10 68v25m-9-16h18M1 104v36h18v-36" opacity=".77"/><path d="M26 68v25h18V68M35 68v25m-9-16h18M26 104v36h18v-36" opacity=".77"/><path d="M51 68v25h18V68M60 68v25m-9-16h18M51 104v36h18v-36" opacity=".77"/><path fill="#0d5947" d="M-34 138V84Q0 53 34 84V138z"/><path d="M-28 136V86Q0 60 28 86v50m-49-1V92h42v43m-21-42v42m-29-45h58M-11 59h22v9h-22z"/></g><g opacity=".74" fill="#105844"><path d="M435 172q-8-25 13-24-4-23 17-20 3-21 19-15 0-16 17-13 16-7 24 9 13-4 16 17 11 6 7 20 17 0 17 26z"/><path d="M500 172v-55m0 34-24-19m24 7 16-19m-16 43 28-22M184 172q-15-18 3-20-2-11 9-11 2-20 20-12 13-8 17 10 23 0 16 18 14-1 13 15z"/></g></g></svg></header>
 <div id="warning"></div>
 <div class="top"><nav><button data-tab="2" onclick="tab(2)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zM8 8h8M8 12h8M8 16h5"/></svg>通知汇总</button><button data-tab="1" onclick="tab(1)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 2v4m10-4v4M3 9h18M5 4h14a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM8 13h2m4 0h2m-8 4h2"/></svg>申报日程</button><button data-tab="3" onclick="tab(3)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>附件下载</button></nav>
-<div class="searchline"><label id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="搜索标题、正文、附件名" aria-label="搜索标题、正文、附件名" oninput="search()"></label><button id="size" aria-pressed="false" title="切换大字模式" onclick="big(!document.documentElement.classList.contains('large'))"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19 8 5l6 14M4 14h8m2 5 4-10 4 10m-6-3h5"/></svg>大字</button></div></div>
+<div class="searchline"><label id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" placeholder="搜索标题、正文、附件名" aria-label="搜索标题、正文、附件名" oninput="search()"></label><button type="button" id="filterToggle" aria-controls="filters" aria-expanded="false" onclick="switchFilters()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg><span>筛选</span></button><button id="size" aria-pressed="false" title="切换大字模式" onclick="big(!document.documentElement.classList.contains('large'))"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19 8 5l6 14M4 14h8m2 5 4-10 4 10m-6-3h5"/></svg>大字</button></div></div>
 <div id="filters"><div id="cats" aria-label="按标题关键词归类"></div>
 <div class="filters"><select id="src" aria-label="来源栏目" onchange="search()"></select>
 <select id="period" aria-label="发布日期" onchange="periodChange()"><option value="">全部日期</option><option value="1">今日发布</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="custom">自选日期</option></select>
 <span id="dates" hidden><input id="lo" type="date" aria-label="发布日期从" onchange="search()"> 至 <input id="hi" type="date" aria-label="发布日期至" onchange="search()"></span>
 <button class="reset" onclick="clearAll()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重置</button></div></div>
-<div id="content"></div>
+<div id="compactMeta"></div><div id="content"></div>
 <footer><div class="bottom"><span id="counts"></span><button onclick="statusBox()">巡检记录</button></div><div id="sync"></div></footer>
 </main>
 <dialog id="dialog"><div class="subhead"><b id="modTitle"></b><button onclick="$('dialog').close()" aria-label="关闭">×</button></div><div id="modal"></div></dialog>
@@ -215,17 +279,25 @@ function entry(r){
  if(snippet){const i=r.text.toLowerCase().indexOf(snippet),j=Math.max(i-26,0);text='<div class="quote">'+(j?'…':'')+highlight(r.text.slice(j,i+58))+(i+58<r.text.length?'…':'')+'</div>'}
  const tag=r.login&&!r.login.startsWith('本栏目仅')?'<small>指南需登录</small>':'';
  const read=r.text?'<button class="read" onclick="openNotice('+r.id+')">查看正文'+svg('right')+'</button>':'';
- return '<article class="event entry"><div class="date">'+esc(p.slice(0,4))+' 年<b>'+esc(p.slice(5).replace('-','.'))+'</b></div><div class="body"><div class="meta"><time class="date-inline" datetime="'+esc(p)+'">'+esc(p.slice(0,4)===localDay.slice(0,4)?p.slice(5).replace('-','月')+'日':p.replaceAll('-','.'))+'</time><span class="cat c'+r.kind+'">'+kinds[r.kind]+'</span><span>'+esc(nameOf(r))+'</span>'+(r.modified?'修订于 '+esc(r.modified.slice(0,10)):'')+(!r.active?'历史留存':r.stale?'上次记录':'')+(r.problem?'详情异常':'')+'</div>'+heading(r,r.title)+text+'<div class="actions">'+read+a(r.url,'官网原文')+tag+files(r)+'</div></div></article>'
+ return '<article class="event entry"><time class="date" datetime="'+esc(p)+'">'+esc(p.slice(0,4))+' 年<b>'+esc(p.slice(5).replace('-','.'))+'</b></time><div class="body"><div class="meta"><span class="cat c'+r.kind+'">'+kinds[r.kind]+'</span><span>'+esc(nameOf(r))+'</span>'+(r.modified?'修订于 '+esc(r.modified.slice(0,10)):'')+(!r.active?'历史留存':r.stale?'上次记录':'')+(r.problem?'详情异常':'')+'</div>'+heading(r,r.title)+text+'<div class="actions">'+read+a(r.url,'官网原文')+tag+files(r)+'</div></div></article>'
+}
+function switchFilters(force){
+ const open=force??!$('filters').classList.contains('open');
+ $('filters').classList.toggle('open',open);
+ $('filterToggle').setAttribute('aria-expanded',String(open));
+ $('filterToggle').querySelector('span').textContent=open?'收起':'筛选';
 }
 function periodChange(){$('dates').hidden=$('period').value!=='custom';search()}
 function clearAll(){cat=0;for(const id of ['src','period','lo','hi','q'])$(id).value='';periodChange()}
 function search(){shown=10;render()}
 function choose(i){cat=i;search()}
-function tab(k){mode=k;shown=k<2?6:10;$('q').value='';render();document.querySelector('.top').scrollIntoView({block:'nearest'})}
+function tab(k){switchFilters(false);mode=k;shown=k<2?6:10;$('q').value='';render();document.querySelector('.top').scrollIntoView({block:'nearest'})}
 function more(){shown+=15;render()}
 function render(){
  const agenda=mode<2;
  $('filters').hidden=agenda;
+ $('filterToggle').hidden=agenda;
+ $('compactMeta').replaceChildren();
  words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tab)===mode));
  let html='',data=[];
@@ -240,6 +312,12 @@ function render(){
   const items=rows.filter(r=>(mode===2||r.files.length)&&(!src||src===r.src)&&(!low||low<=r.pub)&&(!high||r.pub<=high)&&words.every(w=>r.index.includes(normalize(w))));
   $('cats').innerHTML=kinds.map((k,i)=>'<button onclick="choose('+i+')" aria-pressed="'+(cat===i)+'">'+k+'<small>'+items.filter(r=>!i||r.kind===i).length+'</small></button>').join('');
   data=items.filter(r=>!cat||r.kind===cat);
+  const filters=[cat?kinds[cat]:'',src?$('src').selectedOptions[0].textContent:'',period?$('period').selectedOptions[0].textContent:''].filter(Boolean);
+  $('filterToggle').classList.toggle('active',filters.length>0);
+  if(filters.length||words.length){
+   const desc=filters.length?filters.join(' · ')+' · ':'搜索结果 · ';
+   $('compactMeta').innerHTML='<span>'+esc(desc)+data.length+' 条</span><button onclick="clearAll();switchFilters(false)">清空</button>';
+  }
   html+='<div class="subhead results"><span class="summary" role="status">'+(mode===3?'含附件的通知':'通知')+' · '+data.length+' 条</span></div>';
   if(high&&low>high)html+='<p class="error">起始日期晚于结束日期，请调整。</p>';
  }
@@ -259,6 +337,9 @@ try{
 }catch{}
 render();
 let version='';
+const narrow=matchMedia('(max-width:380px)');
+function labelForSearch(){$('q').placeholder=narrow.matches?'搜索通知、附件':'搜索标题、正文、附件名'}
+labelForSearch();narrow.addEventListener?.('change',labelForSearch);
 function big(on,remember=true){
  document.documentElement.classList.toggle('large',on);
  $('size').setAttribute('aria-pressed',String(on));
@@ -293,7 +374,7 @@ async function checkVersion(){
    if(new URL(location.href).searchParams.get('v')===version){$('sync').textContent='新版正在同步，请稍后刷新。';return}
    reloadPage();return
   }
-  $('sync').textContent='上次巡检 '+d.stamp.slice(0,16)+' · 页面每分钟检查更新';
+  $('sync').textContent='';
  }catch{$('sync').textContent='更新检查失败，显示 '+d.stamp.slice(0,16)+' 的内容。'}
 }
 if(live&&d.web){checkVersion();setInterval(checkVersion,60000);document.addEventListener('visibilitychange',checkVersion)}
